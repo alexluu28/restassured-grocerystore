@@ -14,7 +14,7 @@ public class AuthRoutes {
 
         AuthRequest payload = AuthRequest.builder()
                 .clientName("TestClient")
-                .clientEmail(faker.internet().emailAddress()) // Unique email every time
+                .clientEmail(faker.internet().emailAddress())
                 .build();
 
         Response response = RestAssured
@@ -22,8 +22,11 @@ public class AuthRoutes {
                 .baseUri(ConfigManager.getBaseUrl())
                 .contentType(ContentType.JSON)
                 .body(payload)
+                .log().all()               // <--- PRINT REQUEST
                 .when()
                 .post("/api-clients");
+
+        response.then().log().all();       // <--- PRINT RESPONSE
 
         return response.jsonPath().getString("accessToken");
     }

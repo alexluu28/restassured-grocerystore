@@ -59,8 +59,7 @@ public class GroceryPurchaseTest {
         Assert.assertEquals(response.getStatusCode(), 200);
         Assert.assertEquals(response.jsonPath().getString("id"), orderId);
         Assert.assertEquals(response.jsonPath().getString("customerName"), "John Doe");
-        Assert.assertEquals(response.jsonPath().getInt("quantity"), 1);
-
+        Assert.assertEquals(response.jsonPath().getInt("items[0].quantity"), 1);
         System.out.println("5. Order Verified in System.");
     }
 }
