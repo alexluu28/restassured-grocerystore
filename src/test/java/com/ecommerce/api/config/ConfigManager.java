@@ -1,22 +1,25 @@
 package com.ecommerce.api.config;
 
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
 public class ConfigManager {
-    private static final Properties properties = new Properties();
+    protected static Properties prop = new Properties();
 
     static {
-        try (InputStream input = ConfigManager.class.getClassLoader().getResourceAsStream("config.properties")) {
-            if (input == null) System.exit(1);
-            properties.load(input);
+        try {
+            prop = new Properties();
+            String fileName = "src/test/resources/config.properties";
+            FileInputStream files = new FileInputStream(fileName);
+            prop.load(files);
         } catch (IOException ex) {
             ex.printStackTrace();
         }
     }
 
     public static String getBaseUrl() {
-        return properties.getProperty("base_url");
+        return prop.getProperty("base_url");
     }
 }

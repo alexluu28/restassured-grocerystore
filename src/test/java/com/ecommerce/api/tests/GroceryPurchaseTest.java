@@ -43,8 +43,7 @@ public class GroceryPurchaseTest {
     public void testPlaceOrder() {
         // Step 4: Place Order
         Response response = OrderRoutes.placeOrder(accessToken, cartId, "John Doe");
-
-        Assert.assertEquals(response.getStatusCode(), 201);
+        Assert.assertEquals(response.getStatusCode(), 201, "order not created");
         Assert.assertTrue(response.jsonPath().getBoolean("created"));
 
         orderId = response.jsonPath().getString("orderId");
