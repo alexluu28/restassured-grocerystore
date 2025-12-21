@@ -1,8 +1,10 @@
 package com.ecommerce.api.tests;
 
+import com.ecommerce.api.models.OrderRequest;
 import com.ecommerce.api.routes.AuthRoutes;
 import com.ecommerce.api.routes.CartRoutes;
 import com.ecommerce.api.routes.OrderRoutes;
+import com.ecommerce.api.utilities.DataProviders;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
@@ -39,10 +41,10 @@ public class GroceryPurchaseTest {
         System.out.println("3. Item added to cart");
     }
 
-    @Test(priority = 3, dependsOnMethods = "testAddItemToCart", description = "Checkout and Place Order")
-    public void testPlaceOrder() {
+    @Test(priority = 3, dependsOnMethods = "testAddItemToCart", description = "Checkout and Place Order", dataProvider = "orderDetails", dataProviderClass = DataProviders.class)
+    public void testPlaceOrder(OrderRequest data) {
         // Step 4: Place Order
-        Response response = OrderRoutes.placeOrder(accessToken, cartId, "John Doe");
+        Response response = OrderRoutes.placeOrder(accessToken, cartId, data.getCustomerName());
         Assert.assertEquals(response.getStatusCode(), 201, "order not created");
         Assert.assertTrue(response.jsonPath().getBoolean("created"));
 
@@ -57,7 +59,7 @@ public class GroceryPurchaseTest {
 
         Assert.assertEquals(response.getStatusCode(), 200);
         Assert.assertEquals(response.jsonPath().getString("id"), orderId);
-        Assert.assertEquals(response.jsonPath().getString("customerName"), "John Doe");
+        Assert.assertEquals(response.jsonPath().getString("customerName"), "priscilla");
         Assert.assertEquals(response.jsonPath().getInt("items[0].quantity"), 1);
         System.out.println("5. Order Verified in System.");
     }

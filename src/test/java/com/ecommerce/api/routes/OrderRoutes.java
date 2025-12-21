@@ -33,4 +33,14 @@ public class OrderRoutes {
                 .when()
                 .get("/orders/{orderId}");
     }
+
+    public static Response cancelOrder(String token, String orderId) {
+        return RestAssured.given()
+                .baseUri(ConfigManager.getBaseUrl())
+                .header("Authorization", "Bearer" + token)
+                .contentType(ContentType.JSON)
+                .pathParam("orderId",orderId)
+                .when()
+                .put("/orders/{orderId}/cancel");
+    }
 }
